@@ -1,0 +1,9 @@
+<%= @proposal.customer %>
+========================
+You have received a new proposal from <%= @proposal.tools.presence || "a freelancer" %>.
+
+Estimated hours: <%= @proposal.estimated_hours %>
+Hourly rate: $<%= @proposal.hourly_rate %>
+Weeks to complete: <%= @proposal.weeks_to_complete %>
+
+View the freelancer's portfolio: <%= @proposal.portfolio_url %>

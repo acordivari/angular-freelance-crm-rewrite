@@ -1,0 +1,56 @@
+<h1 class="mb-4">New proposal</h1>
+
+@if (errorMessage()) {
+  <div class="alert alert-danger">{{ errorMessage() }}</div>
+}
+
+<form #form="ngForm" (ngSubmit)="createProposal()" class="row g-3" style="max-width: 720px;">
+  <div class="col-md-6">
+    <label class="form-label" for="customer">Customer</label>
+    <input id="customer" name="customer" class="form-control" required
+           [(ngModel)]="proposal.customer" />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label" for="client_email">Client email</label>
+    <input id="client_email" name="client_email" type="email" class="form-control"
+           [(ngModel)]="proposal.client_email" />
+  </div>
+
+  <div class="col-12">
+    <label class="form-label" for="portfolio_url">Portfolio URL</label>
+    <input id="portfolio_url" name="portfolio_url" type="url" class="form-control"
+           [(ngModel)]="proposal.portfolio_url" />
+  </div>
+
+  <div class="col-12">
+    <label class="form-label" for="tools">Tools</label>
+    <input id="tools" name="tools" class="form-control" placeholder="Ruby on Rails, Angular, Postgres"
+           [(ngModel)]="proposal.tools" />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label" for="estimated_hours">Estimated hours</label>
+    <input id="estimated_hours" name="estimated_hours" type="number" min="0" class="form-control"
+           [(ngModel)]="proposal.estimated_hours" />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label" for="hourly_rate">Hourly rate</label>
+    <input id="hourly_rate" name="hourly_rate" type="number" min="0" class="form-control"
+           [(ngModel)]="proposal.hourly_rate" />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label" for="weeks_to_complete">Weeks to complete</label>
+    <input id="weeks_to_complete" name="weeks_to_complete" type="number" min="0" class="form-control"
+           [(ngModel)]="proposal.weeks_to_complete" />
+  </div>
+
+  <div class="col-12 d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting()">
+      {{ submitting() ? 'Saving…' : 'Save proposal' }}
+    </button>
+    <a routerLink="/proposals" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>

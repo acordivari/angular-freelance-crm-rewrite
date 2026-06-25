@@ -1,0 +1,32 @@
+@if (proposal(); as proposal) {
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">{{ proposal.customer }}</h1>
+    <a routerLink="/proposals" class="btn btn-outline-secondary">Back to list</a>
+  </div>
+
+  <div class="card shadow-sm" style="max-width: 640px;">
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item d-flex justify-content-between">
+        <span class="text-muted">Tools</span><span>{{ proposal.tools }}</span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between">
+        <span class="text-muted">Estimated hours</span><span>{{ proposal.estimated_hours | number }}</span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between">
+        <span class="text-muted">Hourly rate</span><span>{{ proposal.hourly_rate | number }}</span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between">
+        <span class="text-muted">Weeks to complete</span><span>{{ proposal.weeks_to_complete }}</span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between">
+        <span class="text-muted">Client email</span><span>{{ proposal.client_email }}</span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between">
+        <span class="text-muted">Portfolio</span>
+        <a [href]="proposal.portfolio_url" target="_blank" rel="noopener">{{ proposal.portfolio_url }}</a>
+      </li>
+    </ul>
+  </div>
+} @else {
+  <p class="text-muted">Loading proposal…</p>
+}

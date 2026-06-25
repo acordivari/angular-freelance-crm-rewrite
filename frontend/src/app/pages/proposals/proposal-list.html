@@ -1,0 +1,39 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">Proposals</h1>
+  <a routerLink="/proposals/new" class="btn btn-primary">New proposal</a>
+</div>
+
+@if (proposals().length === 0) {
+  <p class="text-muted">No proposals yet. Create your first one.</p>
+} @else {
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Tools</th>
+          <th class="text-end">Est. hours</th>
+          <th class="text-end">Rate</th>
+          <th class="text-end">Weeks</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (proposal of proposals(); track proposal.id) {
+          <tr>
+            <td>{{ proposal.customer }}</td>
+            <td>{{ proposal.tools }}</td>
+            <td class="text-end">{{ proposal.estimated_hours | number }}</td>
+            <td class="text-end">{{ proposal.hourly_rate | number }}</td>
+            <td class="text-end">{{ proposal.weeks_to_complete }}</td>
+            <td class="text-end">
+              <a [routerLink]="['/proposals', proposal.id]" class="btn btn-sm btn-outline-primary">
+                View
+              </a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
